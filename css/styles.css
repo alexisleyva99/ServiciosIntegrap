@@ -1,0 +1,554 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    color: #333;
+    background-color: #fff;
+}
+
+/* Top Bar */
+.top-bar {
+    background-color: #ffffff;
+    font-size: 12px;
+    padding: 6px 40px;
+    border-bottom: 1px solid #eaeaea;
+}
+
+.top-bar-content {
+    display: flex;
+    justify-content: flex-end;
+    gap: 20px;
+    color: #1b2a4a;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: white;
+    box-shadow: 0 2px 10px rgba(26, 143, 197, 0.5);
+    z-index: 1000;
+
+    /* Se desplaza hacia arriba fuera de la vista y se vuelve invisible */
+    transform: translateY(-100%);
+    opacity: 0;
+
+    /* Animación de entrada suave */
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease-out;
+}
+
+.navbar.activo {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #0d1b3e;
+    font-weight: bold;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+}
+
+.nav-menu a.active {
+    color: #1a56a7;
+}
+
+/* Hero Section */
+.hero {
+    margin-top: 70px;
+    position: relative;
+    height: 450px;
+    background-size: cover;
+    background-position: center;
+
+    /* Agrega esta línea para lograr una transición suave al cambiar de imagen */
+    transition: background-image 1s ease-in-out;
+}
+
+
+.hero-overlay {
+    background: rgba(0, 0, 0, 0.2);
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding-left: 10%;
+}
+
+.hero-card {
+    background: rgba(0, 0, 0, 0.65);
+    padding: 25px 30px;
+    border-radius: 4px;
+    color: #fff;
+    max-width: 480px;
+}
+
+.hero-card h1 {
+    font-size: 24px;
+    line-height: 1.2;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.hero-card p {
+    font-size: 13px;
+    margin-bottom: 20px;
+    color: #ddd;
+}
+
+.btn-primary {
+    display: inline-block;
+    background-color: #0056b3;
+    color: white;
+    padding: 10px 18px;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: bold;
+    border-radius: 3px;
+    letter-spacing: 0.5px;
+}
+
+/* Banner Diagonal */
+.banner-diagonal {
+    display: flex;
+    position: relative;
+    background-color: #00aa4f;
+    color: white;
+    overflow: hidden;
+}
+
+.header-emergente {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  background-color: #1e293b;
+  color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 2rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+
+  /* Animación de entrada */
+  transform: translateY(-100%);
+  opacity: 0;
+  transition: transform 0.6s ease-out, opacity 0.6s ease-out;
+}
+
+.banner-green {
+    flex: 1;
+    padding: 18px 40px;
+    text-align: center;
+    z-index: 2;
+}
+
+.banner-green h2 {
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.banner-green p {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.banner-blue-slant {
+    width: 25%;
+    background-color: #1b2a5a;
+    clip-path: polygon(25% 0%, 100% 0, 100% 100%, 0% 100%);
+}
+
+/* Main Content */
+.main-content {
+    padding: 30px 40px;
+    background-color: #fff;
+}
+
+.container {
+    display: flex;
+    gap: 30px;
+    justify-content: space-between;
+}
+
+.col-services, .col-equipos {
+    flex: 1;
+}
+
+.col-services h3, .col-equipos h3 {
+    font-size: 18px;
+    color: #0d1b3e;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #00aa4f;
+    padding-bottom: 5px;
+}
+
+/* Grid Servicios */
+.services-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.service-box {
+    border: 1px solid #ccc;
+    height: 90px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.service-box img {
+    height: 28px;
+    margin-bottom: 8px;
+}
+
+.blue-box {
+    background-color: #0056b3;
+    color: white;
+    border-color: #0056b3;
+}
+
+.white-box {
+    background-color: #fff;
+    color: #00aa4f;
+}
+
+/* Grid Equipos */
+.equipos-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.equipo-item {
+    text-align: center;
+    font-size: 11px;
+    font-weight: bold;
+    color: #0d1b3e;
+    flex: 1;
+}
+
+.equipo-item img {
+    width: 100%;
+    max-height: 80px;
+    object-fit: contain;
+    margin-bottom: 8px;
+}
+
+.equipo-item a {
+    color: #0056b3;
+}
+
+/* Formulario Contacto */
+.col-contact {
+    width: 240px;
+}
+
+.contact-card {
+    background-color: #1b3a82;
+    padding: 15px;
+    border-radius: 6px;
+    color: white;
+}
+
+.contact-card h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.contact-card input, .contact-card textarea {
+    width: 100%;
+    padding: 6px 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    font-size: 11px;
+}
+
+/* Footer */
+.footer {
+    background-color: #111a2e;
+    color: white;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+}
+
+.footer-info p {
+    margin-bottom: 3px;
+}
+
+.footer-logo img {
+    height: 100px;
+}
+
+:root {
+      --blue-dark: #1b365d;
+      --blue-accent: #1e40af;
+      --green-accent: #00a859;
+      --text-gray: #4b5563;
+      --bg-light: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    header {
+      position: relative;
+      width: 100%;
+      background-color: #ffffff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      z-index: 100;
+    }
+
+    .header-container {
+      display: flex;
+      width: 100%;
+      min-height: 70px;
+    }
+
+    /* === SECCIÓN DEL LOGO CON CORTE DIAGONAL === */
+    .logo-wrapper {
+      position: relative;
+      top: 0;
+      left: 0;
+      width: calc(100% - 8px); /* Deja ver 4px de borde en la diagonal */
+      height: calc(100% - 2px); /* Deja ver 6px de borde azul en la base */
+      background-color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 40px 20px 250px;
+      clip-path: polygon(0 0, 100% 0, 78% 100%, 0 100%);
+      z-index: 3;
+    }
+
+    /* Bordes azul y verde inferior/diagonal del logo */
+    .logo-wrapper::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 6px;
+      background: linear-gradient(90deg, var(--blue-dark) 70%, var(--green-accent) 100%);
+      z-index: 3;
+    }
+
+    .logo-img {
+      max-height: 120px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    /* === SECCIÓN DERECHA (NAV + TOP BAR) === */
+    .nav-wrapper {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      margin-left: -40px; /* Compensa la diagonal del logo */
+      position: relative;
+    }
+
+    /* Barra Superior de Contacto */
+    .top-bar {
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 25px;
+      padding: 0 40px 0 60px;
+      font-size: 13px;
+      color: var(--text-gray);
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .top-bar-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--text-gray);
+    }
+
+    .top-bar-item:hover {
+      color: var(--blue-dark);
+    }
+
+    .flag-icon {
+      width: 16px;
+      height: 11px;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    /* Menú de Navegación Principal */
+    .main-nav {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 40px;
+    }
+
+    .nav-list {
+      display: flex;
+      list-style: none;
+      gap: 28px;
+    }
+
+    .nav-item a {
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      color: #2c3e50;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: color 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-item.active a,
+    .nav-item a:hover {
+      color: var(--blue-dark);
+    }
+
+    /* Indicador activo estilo pestaña */
+    .nav-item.active a {
+      position: relative;
+    }
+
+    .nav-item.active a::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background-color: var(--blue-dark);
+    }
+
+    /* Flecha desplegable */
+    .arrow-down {
+      font-size: 10px;
+      margin-left: 2px;
+    }
+
+    /* === CONTENEDOR PADRE DEL LOGO Y SUS BORDES === */
+    .logo-container-outer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      max-width: 500px;
+      min-width: 500px;
+      box-sizing: border-box;
+      height: 110px; /* Altura extendida */
+      z-index: 12;
+    }
+
+    /* 1. Capa Verde (Fondo posterior para crear el borde en la diagonal y esquina) */
+    .logo-border-green {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--green-accent);
+      clip-path: polygon(0 0, 100% 0, 78% 100%, 0 100%);
+      z-index: 1;
+    }
+
+    /* 2. Capa Azul (Línea inferior) */
+    .logo-border-blue {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 300px;
+      height: calc(100% - 2px);
+      background-color: var(--blue-dark);
+      clip-path: polygon(0 0, 100% 0, 78% 100%, 0 100%);
+      z-index: 2;
+    }
+
+    /* 1. Telón de bienvenida */
+.curtain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(135deg, #1e1e2f, #111119); /* Cambia este color al de tu marca */
+  color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999; /* Asegura que esté por encima de todo */
+  
+  /* Animación suave de elevación */
+  transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+/* Contenido dentro del telón */
+.curtain-content {
+  text-align: center;
+  animation: fadeIn 1s ease-in-out;
+}
+
+.curtain-logo {
+  max-width: 300px;
+  height: auto;
+  margin-bottom: 20px;
+}
+
+.curtain-title {
+  font-size: 2.2rem;
+  letter-spacing: 2px;
+  margin: 0;
+}
+
+/* 2. Clase que activa el levantamiento */
+.curtain.lift-up {
+  transform: translateY(-100%);
+}
+
+/* Animación sutil de entrada para el logo y texto */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

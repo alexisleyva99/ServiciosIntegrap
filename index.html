@@ -3,44 +3,159 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi Página Web - Hola Mundo</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-            color: #f8fafc;
-        }
-        .container {
-            text-align: center;
-            padding: 3rem 4rem;
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
-        }
-        h1 {
-            font-size: 4rem;
-            font-weight: 800;
-            background: linear-gradient(to right, #38bdf8, #818cf8);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: -0.025em;
-        }
-    </style>
+    <title>CH Energía</title>
+
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-    <div class="container">
-        <h1>Hola mundo</h1>
+
+    <!-- PANTALLA DE TELÓN DE BIENVENIDA -->
+  <div id="curtain-overlay" class="curtain">
+    <div class="curtain-content">
+      <img src="img/logo1.png" alt="Logo Empresa" class="curtain-logo">
+      <!--<h1 class="curtain-title">Servicios Integrap</h1>-->
     </div>
+  </div>
+
+
+    <!-- Header / Navbar -->
+    <header class="navbar" id="header">
+        <div class="header-container">
+            <!-- Div Contenedor del Logo -->
+            <div class="logo-container-outer">
+                <div class="logo-border-green"></div>
+                <div class="logo-border-blue"></div>
+                <div class="logo-wrapper">
+                    <!-- Reemplaza src por la ruta de tu imagen de logo -->
+                    <img src="img/logo1.png" class="logo-img">
+                </div>
+            </div>
+
+            <!-- Div Contenedor de Menú y Teléfonos -->
+            <div class="nav-wrapper">
+                
+                <!-- Barra de contacto superior
+                <div class="top-bar">
+                    <a href="tel:5512345678" class="top-bar-item">
+                        📞 Tel: (55) 1234-5678
+                    </a>
+                    <a href="mailto:contacto@chenergia.com.mx" class="top-bar-item">
+                        ✉️ Email: contacto@chenergia.com.mx
+                    </a>
+                    <div class="top-bar-item">
+                        <span class="flag-icon">🇲🇽</span> México ▾
+                    </div>
+                </div> -->
+
+                <!-- Lista de secciones principales -->
+                <nav class="main-nav">
+                    <ul class="nav-list">
+                        <li class="nav-item active"><a href="#inicio">INICIO</a></li>
+                        <li class="nav-item"><a href="#nosotros">NOSOTROS</a></li>
+                        <li class="nav-item"><a href="#servicios">SERVICIOS <span class="arrow-down">▾</span></a></li>
+                        <li class="nav-item"><a href="#productos">PRODUCTOS</a></li>
+                        <li class="nav-item"><a href="#proyectos">PROYECTOS</a></li>
+                        <li class="nav-item"><a href="#contacto">CONTACTO</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    <div>
+        <!-- Main Hero Banner -->
+        <section class="hero" style="background-image: url('img/work/imagen11.jpeg');">
+            <div class="hero-overlay">
+                <div class="hero-card">
+                    <h1>Mantenimiento profesional<br>a generadores eléctricos.</h1>
+                    <p>Mantenemos tu energía lista cuando más la necesitas.</p>
+                    <a href="#" class="btn-primary">COTIZA TU MANTENIMIENTO</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sub-banner Diagonal -->
+        <section class="banner-diagonal">
+            <div class="banner-green">
+                <h2>Mantenemos tu energía lista cuando más la necesitas.</h2>
+                <p>Confiabilidad que mantiene tu operación en marcha.</p>
+            </div>
+            <div class="banner-blue-slant"></div>
+        </section>
+
+        <!-- Main Content Section -->
+        <section class="main-content">
+            <div class="container">
+                
+                <!-- Columna 1: Nuestros Servicios -->
+                <div class="col-services">
+                    <h3>Nuestros Servicios</h3>
+                    <div class="services-grid">
+                        <div class="service-box blue-box">
+                            <img src="img/work/imagen3.jpeg" alt="Mantenimiento">
+                            <span>Mantenimiento</span>
+                        </div>
+                        <div class="service-box white-box">
+                            <img src="img/work/imagen4.jpeg" alt="Instalación">
+                            <span>Instalación</span>
+                        </div>
+                        <div class="service-box white-box">
+                            <img src="img/work/imagen5.jpeg" alt="Proyectos">
+                            <span>Proyectos</span>
+                        </div>
+                        <div class="service-box white-box">
+                            <img src="img/work/imagen6.jpeg" alt="Asesoría">
+                            <span>Asesoría</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna 2: Equipos de Energía -->
+                <div class="col-equipos">
+                    <h3>Equipos de Energía</h3>
+                    <div class="equipos-grid">
+                        <div class="equipo-item">
+                            <img src="img/work/imagen7.jpeg" alt="Diesel/generador">
+                            <p>Diesel/generador</p>
+                        </div>
+                        <div class="equipo-item">
+                            <img src="img/work/imagen8.jpeg" alt="Diesel/gas planta">
+                            <p>Diesel/gas planta</p>
+                        </div>
+                        <div class="equipo-item">
+                            <img src="img/work/imagen9.jpeg" alt="Alessso/Jenbacher">
+                            <p>Alessso/Jenbacher<br><a href="#">Angetoras</a></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna 3: Formulario de Contacto -->
+                <div class="col-contact">
+                    <div class="contact-card">
+                        <h3>Contáctanos</h3>
+                        <form action="#">
+                            <input type="text" placeholder="Name" required>
+                            <input type="email" placeholder="Email" required>
+                            <textarea placeholder="Message" rows="4" required></textarea>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-info">
+            <p>📞 Tel: (55) 7341-2388</p>
+            <p>📞 Tel: (55) 3186-6357</p>
+            <p>Email: servicios.integrap@gmail.com</p>
+        </div>
+        <div class="footer-logo">
+            <img src="img/logo2.png" alt="Logo CH Energía Footer">
+        </div>
+    </footer>
+
+    <script src="js/javascript.js"></script>
 </body>
 </html>
