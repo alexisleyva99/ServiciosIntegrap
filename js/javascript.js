@@ -45,7 +45,23 @@ document.addEventListener("DOMContentLoaded", () => {
       heroSection.style.backgroundImage = `url('${heroImages[currentIndex]}')`;
     }, TIEMPO_CAMBIO);
   }
+
+  section.scrollIntoView({ behavior: 'smooth' });
 });
 
 
+// Detector de scroll (Intersection Observer)
+const observerOptions = { threshold: 0.3 };
 
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('active');
+    } else {
+      entry.target.classList.remove('active');
+    }
+  });
+}, observerOptions);
+
+const section = document.getElementById('cobertura');
+observer.observe(section);
