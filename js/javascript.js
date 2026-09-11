@@ -46,7 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }, TIEMPO_CAMBIO);
   }
 
-  section.scrollIntoView({ behavior: 'smooth' });
+  //section.scrollIntoView({ behavior: 'smooth' });
 });
 
 

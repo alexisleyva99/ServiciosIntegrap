@@ -103,7 +103,7 @@ body {
     left: 0;
     width: 100%;
     max-width: 500px;
-    min-width: 500px;
+    min-width: 200px;
     height: 110px;
     z-index: 12;
 }
@@ -242,6 +242,26 @@ body {
     margin: 0 auto;
     min-height: 80vh;
     padding: 40px 20px;
+}
+
+.hero-presentation {
+    width: 100%; /* Fuerza a la frase a ocupar todo el ancho */
+    text-align: center;
+    margin-bottom: 2rem;
+    color: #ffffff; /* Ajusta según el fondo */
+
+    background-color: rgba(0, 0, 0, 0.65); 
+    padding: 1.5rem 1rem;
+    border-radius: 8px;
+}
+
+.hero-presentation h2 {
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.hero-presentation p {
+    font-size: 1.1rem;
 }
 
 .service-card {
@@ -517,7 +537,7 @@ body {
       font-size: 1.4rem;
       font-weight: 700;
       letter-spacing: 1px;
-      background: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%);
+      background: linear-gradient(135deg, #27cf35 0%, #013a09 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       margin-bottom: 5px;
@@ -569,7 +589,7 @@ body {
     .contact-card:hover {
       transform: translateY(-8px);
       background: rgba(255, 255, 255, 0.06);
-      border-color: rgba(0, 210, 255, 0.4);
+      border-color: rgba(19, 245, 37, 0.336);
       box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), 0 0 20px rgba(0, 210, 255, 0.15);
     }
 
@@ -581,8 +601,8 @@ body {
       width: 60px;
       height: 60px;
       border-radius: 50%;
-      background: linear-gradient(135deg, rgba(0, 210, 255, 0.2) 0%, rgba(58, 123, 213, 0.2) 100%);
-      border: 1px solid rgba(0, 210, 255, 0.3);
+      background: linear-gradient(135deg, rgba(3, 90, 46, 0.2) 0%, rgba(58, 123, 213, 0.2) 100%);
+      border: 1px solid rgba(75, 216, 94, 0.767);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -592,15 +612,15 @@ body {
     }
 
     .contact-card:hover .icon-wrapper {
-      background: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%);
-      box-shadow: 0 0 20px rgba(0, 210, 255, 0.6);
+      background: linear-gradient(135deg, #1be614 0%, #095816 100%);
+      box-shadow: 0 0 20px rgba(13, 155, 55, 0.6);
       transform: scale(1.1);
     }
 
     .icon-wrapper svg {
       width: 26px;
       height: 26px;
-      fill: #00d2ff;
+      fill: #34ce34;
       transition: fill 0.3s ease;
     }
 
@@ -751,6 +771,26 @@ body {
       color: #d32f2f;
     }
 
+    .label-generator strong {
+      font-size: 1.5rem;
+      font-weight: 1000;
+      text-align: center;      
+      margin-top: 45px;
+      letter-spacing: -0.5px;
+      position: relative;
+      z-index: 1;
+      color:  rgb(255,255,255);
+
+      background-color: rgba(0, 0, 0, 0.65); 
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      
+    }
+
+    .div-generator {
+      text-align: center;
+    }
+
     /* Layout principal de Mapa + Listas laterales */
     .coverage-wrapper {
       display: flex;
@@ -846,5 +886,317 @@ body {
         border-left: 4px solid #d32f2f;
         text-align: left;
         transform: translateY(20px);
+      }
+    }
+    
+  .container-plant {
+    background-image: url('imagen83.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  width: 100%;
+  margin: 0px auto;
+}  
+   
+  .generator-container {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  margin: 0px auto;
+}
+
+/* Imagen de fondo base */
+.base-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  opacity: 0.3; /* Hace resaltar la parte en hover */
+  transition: opacity 0.3s ease;
+}
+
+/* Envoltorio de cada pieza */
+.part-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.crop-part {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), filter 0.3s ease;
+  will-change: transform;
+}
+
+.crop-part:hover {
+  transform: scale(1.03);
+  z-index: 10;
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+}
+
+/* Base de los Globos / Tooltips */
+.tooltip {
+  position: absolute;
+  width: 200px;
+  padding: 10px 14px;
+  background: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(8px);
+  border-left: 3px solid #00d2ff;
+  border-radius: 8px;
+  color: #ffffff;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  z-index: 30;
+
+  /* Animación inicial escondida */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(15px) scale(0.9);
+  transition: opacity 0.35s ease, 
+              transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+              visibility 0.35s;
+}
+
+/* Flechas indicadoras en cada globo */
+.tooltip::after {
+  content: '';
+  position: absolute;
+  border-width: 6px;
+  border-style: solid;
+}
+
+/* Flecha apuntando hacia abajo por defecto */
+.tooltip::after {
+  top: 100%;
+  left: 20px;
+  border-color: rgba(15, 23, 42, 0.92) transparent transparent transparent;
+}
+
+/* Visibilidad al hacer Hover */
+.part-wrapper:has(.crop-part:hover) .tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+/* ----------------------------------
+   Efecto Cascada (Stagger Animation)
+   ---------------------------------- */
+/* El primer globo sale de inmediato */
+.part-wrapper:has(.crop-part:hover) .tooltip-1 {
+  transition-delay: 0s;
+}
+/* El segundo sale con 0.12s de retraso */
+.part-wrapper:has(.crop-part:hover) .tooltip-2 {
+  transition-delay: 0.12s;
+}
+/* El tercero sale con 0.24s de retraso */
+.part-wrapper:has(.crop-part:hover) .tooltip-3 {
+  transition-delay: 0.24s;
+}
+
+/* ----------------------------------
+   POSICIONAMIENTO EXACTO EN LA IMAGEN
+   Ajusta estos porcentajes a la medida de tu imagen
+   ---------------------------------- */
+
+/* Radiador (Sección Izquierda) */
+.radiator-wrapper .tooltip-1 {
+  top: 15%;
+  left: 5%;
+}
+.radiator-wrapper .tooltip-2 {
+  top: 55%;
+  left: 8%;
+}
+
+/* Motor (Sección Central) */
+.engine-wrapper .tooltip-1 {
+  top: 10%;
+  left: 38%;
+}
+.engine-wrapper .tooltip-2 {
+  top: 48%;
+  left: 32%;
+}
+.engine-wrapper .tooltip-3 {
+  top: 70%;
+  left: 52%;
+}
+
+/* Panel de Control (Sección Derecha) */
+.panel-wrapper .tooltip-1 {
+  top: 18%;
+  right: 5%;
+}
+.panel-wrapper .tooltip-2 {
+  top: 60%;
+  right: 8%;
+}
+
+/* Textos dentro de los globos */
+.tooltip-title {
+  display: block;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #00d2ff;
+  margin-bottom: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.tooltip-text {
+  font-size: 0.8rem;
+  line-height: 1.3;
+  margin: 0;
+  color: #e2e8f0;
+}
+
+/* Capas duplicadas superpuestas */
+.crop-part {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), filter 0.3s ease;
+  cursor: pointer;
+}
+
+/* Recorte de zonas usando coordenadas en porcentaje (polygon) */
+
+/* 1. Radiador */
+.radiator {
+  clip-path: polygon(0% 0%, 28% 0%, 28% 100%, 0% 100%);
+  transform-origin: 14% 50%; /* Punto de anclaje para agrandar desde su centro */
+}
+
+/* 2. Motor */
+.engine {
+  clip-path: polygon(28% 0%, 64% 0%, 64% 100%, 28% 100%);
+  transform-origin: 46% 50%;
+}
+
+/* 3. Panel de Control y Alternador */
+.panel {
+  clip-path: polygon(64% 0%, 100% 0%, 100% 100%, 64% 100%);
+  transform-origin: 82% 50%;
+}
+
+/* EFECTO HOVER: Agranda la parte seleccionada */
+.crop-part:hover {
+  transform: scale(1.15); /* Crece un 15% */
+  z-index: 10;           /* Se coloca por encima de las demás */
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.7)); /* Sombra para dar volumen */
+}
+
+
+.about-section {
+      max-width: 1200px;
+      margin: 50px auto;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .about-section h2 {
+      font-size: 2.5rem;
+      color: #1a365d;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .about-section p.subtitle {
+      font-size: 1.1rem;
+      color: #666;
+      margin-bottom: 40px;
+    }
+
+    /* Grid para las Tarjetas */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+      justify-content: center;
+    }
+
+    /* Estructura de la Tarjeta */
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+      /* Animación de temblor al pasar el cursor */
+      animation: shake 0.5s ease-in-out infinite alternate;
+    }
+
+    /* Animación de Temblor (Shake) */
+    @keyframes shake {
+      0% { transform: rotate(0deg) translateY(-5px); }
+      25% { transform: rotate(1deg) translateY(-5px); }
+      50% { transform: rotate(-1deg) translateY(-5px); }
+      75% { transform: rotate(1deg) translateY(-5px); }
+      100% { transform: rotate(-1deg) translateY(-5px); }
+    }
+
+    /* Imagen */
+    .card-img-container {
+      width: 100%;
+      height: 220px;
+      overflow: hidden;
+      background-color: #eee;
+    }
+
+    .card-img-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Espacio para la Definición / Texto */
+    .card-content {
+      padding: 20px;
+      text-align: left;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #1a202c;
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+
+    .card-text {
+      font-size: 0.95rem;
+      color: #4a5568;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    /* Responsividad */
+    @media (max-width: 768px) {
+      .about-section h2 {
+        font-size: 2rem;
       }
     }
