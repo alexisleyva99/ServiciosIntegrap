@@ -153,7 +153,7 @@
     <h2>¿Quiénes Somos?</h2>
     <p class="subtitle">Somos una empresa mexicana que desde 2017 se especializa en la implementación, mantenimiento y manejo de sistemas electromecánicos, de respaldo eléctrico para diferentes industrias:</p>
 
-    <div class="cards-grid" id="proyectos">
+    <div class="cards-grid">
       
       <!-- Tarjeta 1: Edificio Administrativo -->
       <div class="card">
@@ -375,6 +375,92 @@
         <!-- Objetivos de la parte elegida (se muestra en celular, donde los globos no caben) -->
         <div class="generator-info" id="generator-info" aria-live="polite"></div>
     </div>
+
+    <!-- Proyectos: empresas con las que hemos colaborado (filtros por sector en js/javascript.js) -->
+    <section class="projects-section" id="proyectos" aria-labelledby="projects-title">
+      <div class="projects-inner">
+        <h2 id="projects-title">Proyectos y Clientes</h2>
+        <p class="projects-subtitle">Empresas e instituciones con las que hemos colaborado en la instalación y mantenimiento de sus sistemas de respaldo eléctrico.</p>
+
+        <div class="projects-filters" role="group" aria-label="Filtrar proyectos por sector">
+          <button class="projects-filter" type="button" data-filter="todos" aria-pressed="true">Todos</button>
+          <button class="projects-filter" type="button" data-filter="ferroviario" aria-pressed="false">Ferroviario</button>
+          <button class="projects-filter" type="button" data-filter="carreteras" aria-pressed="false">Carreteras</button>
+          <button class="projects-filter" type="button" data-filter="residencial" aria-pressed="false">Condominios</button>
+          <button class="projects-filter" type="button" data-filter="penitenciario" aria-pressed="false">Penitenciario</button>
+        </div>
+
+        <div class="projects-grid">
+
+          <!-- Proyecto 1 -->
+          <article class="project-card" data-sector="ferroviario">
+            <div class="project-head">
+              <span class="project-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c-4 0-8 .5-8 4v9.5C4 17.43 5.57 19 7.5 19L6 20.5v.5h2.23l2-2H14l2 2h2v-.5L16.5 19c1.93 0 3.5-1.57 3.5-3.5V6c0-3.5-3.58-4-8-4zM7.5 17c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm3.5-7H6V6h5v4zm2 0V6h5v4h-5zm3.5 7c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg></span>
+              <span class="project-sector">Sector ferroviario</span>
+            </div>
+            <h3 class="project-title">Empresa ferroviaria</h3>
+            <p class="project-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>Diversos sitios de la República Mexicana</p>
+            <p class="project-text">Mantenimiento preventivo y correctivo a sus plantas de emergencia.</p>
+          </article>
+
+          <!-- Proyecto 2 -->
+          <article class="project-card" data-sector="carreteras">
+            <div class="project-head">
+              <span class="project-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v3h-2zm0 5h2v3h-2zm0 5h2v3h-2zm0 5h2v3h-2zM3.5 21L8 3h2L6 21zm17 0h-2.5L14 3h2z"/></svg></span>
+              <span class="project-sector">Carreteras</span>
+            </div>
+            <h3 class="project-title">Empresa de infraestructura carretera</h3>
+            <p class="project-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>Casetas de peaje en CDMX y Estado de México</p>
+            <p class="project-text">Instalación de plantas de emergencia en casetas de peaje y mantenimiento a sus plantas de emergencia.</p>
+          </article>
+
+          <!-- Proyecto 3 -->
+          <article class="project-card" data-sector="carreteras">
+            <div class="project-head">
+              <span class="project-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v3h-2zm0 5h2v3h-2zm0 5h2v3h-2zm0 5h2v3h-2zM3.5 21L8 3h2L6 21zm17 0h-2.5L14 3h2z"/></svg></span>
+              <span class="project-sector">Carreteras</span>
+            </div>
+            <h3 class="project-title">Empresa de infraestructura carretera</h3>
+            <p class="project-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>San Luis Potosí y Maxitúnel Acapulco, Guerrero</p>
+            <p class="project-text">Mantenimiento preventivo y correctivo con póliza de mantenimiento anual.</p>
+          </article>
+
+          <!-- Proyecto 4 -->
+          <article class="project-card" data-sector="residencial">
+            <div class="project-head">
+              <span class="project-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 11V3H7v4H3v14h8v-4h2v4h8V11h-4zM7 19H5v-2h2v2zm0-4H5v-2h2v2zm0-4H5V9h2v2zm4 4H9v-2h2v2zm0-4H9V9h2v2zm0-4H9V5h2v2zm4 8h-2v-2h2v2zm0-4h-2V9h2v2zm0-4h-2V5h2v2zm4 12h-2v-2h2v2zm0-4h-2v-2h2v2z"/></svg></span>
+              <span class="project-sector">Condominios</span>
+            </div>
+            <h3 class="project-title">Administradora de condominios</h3>
+            <p class="project-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>Condominios en CDMX y Estado de México</p>
+            <p class="project-text">Mantenimiento a plantas de emergencia en diversos condominios.</p>
+          </article>
+
+          <!-- Proyecto 5 (por seguridad no se publica el nombre del centro) -->
+          <article class="project-card" data-sector="penitenciario">
+            <div class="project-head">
+              <span class="project-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg></span>
+              <span class="project-sector">Penitenciario</span>
+            </div>
+            <h3 class="project-title">Centro penitenciario federal</h3>
+            <p class="project-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>Veracruz</p>
+            <p class="project-text">Mantenimiento a las plantas de emergencia dentro del centro.</p>
+          </article>
+
+          <!-- Proyecto 6 (por seguridad no se publica el nombre del centro) -->
+          <article class="project-card" data-sector="penitenciario">
+            <div class="project-head">
+              <span class="project-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg></span>
+              <span class="project-sector">Penitenciario</span>
+            </div>
+            <h3 class="project-title">Centro penitenciario federal</h3>
+            <p class="project-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>Morelos</p>
+            <p class="project-text">Instalación de un tablero de transferencia automática y mantenimiento a su planta de emergencia.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
 
     <!-- Sección Interactiva -->
     <section class="coverage-section" id="cobertura">

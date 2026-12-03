@@ -46,6 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initCounters();
   initGenerator();
   initMissionTabs();
+  initProjects();
   initCoverageMap();
   initScrollSpy();
   initBackToTop();
@@ -166,7 +167,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // sale por completo y se anima de nuevo al regresar.
   function initReveal() {
     const items = document.querySelectorAll(
-      ".about-section h2, .about-section .subtitle, .card, .services-title, .service-item, .stat, .banner-cta, .footer-header, .contact-card, .mvo-section h2, .mvo"
+      ".about-section h2, .about-section .subtitle, .card, .services-title, .service-item, .stat, .banner-cta, .footer-header, .contact-card, .mvo-section h2, .mvo, .projects-section h2, .projects-subtitle, .project-card"
     );
     if (!("IntersectionObserver" in window)) return;
     const SHOW_AT = 0.15; // fracción visible para que aparezca
@@ -287,6 +288,42 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!container.contains(e.target) && !(info && info.contains(e.target))) select(null);
     });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") select(null); });
+  }
+
+  // --- Proyectos: filtro por sector ----------------------------------------
+  function initProjects() {
+    const filters = document.querySelector(".projects-filters");
+    const cards = [...document.querySelectorAll(".project-card")];
+    if (!filters || !cards.length) return;
+    const buttons = [...filters.querySelectorAll(".projects-filter")];
+
+    // agrega a cada botón el número de proyectos de su sector
+    buttons.forEach((btn) => {
+      const key = btn.dataset.filter;
+      const n = key === "todos" ? cards.length : cards.filter((c) => c.dataset.sector === key).length;
+      const count = document.createElement("span");
+      count.className = "projects-count";
+      count.textContent = String(n);
+      btn.appendChild(count);
+    });
+
+    const apply = (key) => {
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === key)));
+      let i = 0;
+      cards.forEach((card) => {
+        const show = key === "todos" || card.dataset.sector === key;
+        card.hidden = !show;
+        card.classList.remove("is-entering");
+        if (show && !reduceMotion) {
+          void card.offsetWidth; // reinicia la animación
+          card.style.animationDelay = `${i++ * 70}ms`;
+          card.classList.add("is-entering");
+        }
+      });
+    };
+
+    buttons.forEach((btn) => btn.addEventListener("click", () => apply(btn.dataset.filter)));
+    filters.classList.add("is-ready");
   }
 
   // --- Misión, Visión y Objetivo: pestañas ----------------------------------
