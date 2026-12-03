@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CH - Servicios Integrap</title>
+    <link rel="icon" href="img/favicon.png" type="image/png">
 
     <link rel="stylesheet" href="css/styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -136,7 +137,7 @@
     <h2>¿Quiénes Somos?</h2>
     <p class="subtitle">Somos una empresa mexicana que desde 2017 se especializa en la implementación, mantenimiento y manejo de sistemas electromecánicos, de respaldo eléctrico para diferentes industrias:</p>
 
-    <div class="cards-grid">
+    <div class="cards-grid" id="proyectos">
       
       <!-- Tarjeta 1: Edificio Administrativo -->
       <div class="card">
@@ -192,8 +193,77 @@
 
     </div>
   </section>
-        
-    <div class="services-banner">  
+
+    <!-- Misión, Visión y Objetivo (pestañas interactivas; sin JS se muestran los tres paneles) -->
+    <section class="mvo-section" id="mision" aria-labelledby="mvo-title" data-nav="nosotros">
+      <div class="mvo-inner">
+        <h2 id="mvo-title">Misión, Visión y Objetivo</h2>
+
+        <div class="mvo" id="mvo">
+          <div class="mvo-tabs" role="tablist" aria-label="Misión, visión y objetivo">
+            <button class="mvo-tab" type="button" role="tab" id="tab-mision" aria-controls="panel-mision" aria-selected="true">
+              <span class="mvo-tab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8zm0-14a6 6 0 1 0 6 6 6 6 0 0 0-6-6zm0 10a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm0-6a2 2 0 1 0 2 2 2 2 0 0 0-2-2z"/></svg></span>
+              <span class="mvo-tab-text"><span class="mvo-tab-title">Misión</span><span class="mvo-tab-tag">Lo que hacemos cada día</span></span>
+            </button>
+            <button class="mvo-tab" type="button" role="tab" id="tab-vision" aria-controls="panel-vision" aria-selected="false" tabindex="-1">
+              <span class="mvo-tab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></span>
+              <span class="mvo-tab-text"><span class="mvo-tab-title">Visión</span><span class="mvo-tab-tag">Hacia dónde vamos</span></span>
+            </button>
+            <button class="mvo-tab" type="button" role="tab" id="tab-objetivo" aria-controls="panel-objetivo" aria-selected="false" tabindex="-1">
+              <span class="mvo-tab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></svg></span>
+              <span class="mvo-tab-text"><span class="mvo-tab-title">Objetivo</span><span class="mvo-tab-tag">Cómo lo logramos</span></span>
+            </button>
+          </div>
+
+          <div class="mvo-panels">
+            <article class="mvo-panel" role="tabpanel" id="panel-mision" aria-labelledby="tab-mision" tabindex="0">
+              <div class="mvo-panel-head">
+                <span class="mvo-panel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8zm0-14a6 6 0 1 0 6 6 6 6 0 0 0-6-6zm0 10a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm0-6a2 2 0 1 0 2 2 2 2 0 0 0-2-2z"/></svg></span>
+                <h3>Misión</h3>
+              </div>
+              <p>Brindar servicios especializados de mantenimiento preventivo y correctivo a plantas de emergencia y sistemas de generación eléctrica. Ofrecer soluciones confiables, eficientes y de calidad que garanticen la disponibilidad y continuidad operativa de los equipos, contribuyendo a la seguridad y tranquilidad de nuestros clientes.</p>
+              <ul class="mvo-points">
+                <li>Mantenimiento preventivo y correctivo</li>
+                <li>Soluciones confiables y eficientes</li>
+                <li>Continuidad operativa</li>
+                <li>Seguridad y tranquilidad</li>
+              </ul>
+            </article>
+
+            <article class="mvo-panel" role="tabpanel" id="panel-vision" aria-labelledby="tab-vision" tabindex="0">
+              <div class="mvo-panel-head">
+                <span class="mvo-panel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></span>
+                <h3>Visión</h3>
+              </div>
+              <p>Consolidarnos como una empresa referente en servicios de mantenimiento y soluciones para sistemas de generación eléctrica. Ser reconocidos por nuestra calidad técnica, profesionalismo, atención personalizada y compromiso con nuestros clientes, estableciendo relaciones comerciales duraderas y contribuyendo al desarrollo de una infraestructura energética más confiable.</p>
+              <ul class="mvo-points">
+                <li>Calidad técnica</li>
+                <li>Profesionalismo</li>
+                <li>Atención personalizada</li>
+                <li>Relaciones duraderas</li>
+              </ul>
+            </article>
+
+            <article class="mvo-panel" role="tabpanel" id="panel-objetivo" aria-labelledby="tab-objetivo" tabindex="0">
+              <div class="mvo-panel-head">
+                <span class="mvo-panel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></svg></span>
+                <h3>Objetivo</h3>
+              </div>
+              <p>Proporcionar servicios integrales de mantenimiento a sistemas de generación eléctrica, mediante procedimientos técnicos especializados, diagnósticos oportunos y acciones preventivas y correctivas que permitan optimizar el funcionamiento, prolongar la vida útil y asegurar la disponibilidad de los equipos, satisfaciendo las necesidades de los sectores industrial, comercial y residencial.</p>
+              <ul class="mvo-points">
+                <li>Diagnósticos oportunos</li>
+                <li>Mayor vida útil de los equipos</li>
+                <li>Sector industrial</li>
+                <li>Sector comercial</li>
+                <li>Sector residencial</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="services-banner" id="servicios">
         <!-- Título -->
         <h2 class="services-title">EL MEJOR RESPALDO ES UN MANTENIMIENTO A TIEMPO</h2>
 
@@ -227,12 +297,13 @@
         </div>
     </div>
 
-    <div class="container-plant">
+    <div class="container-plant" id="productos">
         <br>
         <div class="div-generator">
             <h2 class="label-generator">
                 <strong>Servicios Integrap busca cumplir con los siguiente objetivos:</strong>
             </h2>
+            <p class="generator-hint">Pasa el cursor o toca los números de cada parte de la planta</p>
         </div>
         <div class="generator-container">
             <!-- Imagen base estática de fondo -->
@@ -285,6 +356,8 @@
 
             </div>
         </div>
+        <!-- Objetivos de la parte elegida (se muestra en celular, donde los globos no caben) -->
+        <div class="generator-info" id="generator-info" aria-live="polite"></div>
     </div>
 
     <!-- Sección Interactiva -->
@@ -315,7 +388,7 @@
                 <div class="state-item">Guerrero</div>
                 <div class="state-item">Veracruz</div>
                 <div class="state-item">Puebla</div>
-                <div class="state-item">Chiapas</div>
+                <div class="state-item">Quintana Roo</div>
                 <div class="state-item">Campeche</div>
                 <div class="state-item">Yucatán</div>                
             </div>
@@ -423,6 +496,10 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>
         <span>Cotiza por WhatsApp</span>
     </a>
+
+    <button class="back-to-top" id="back-to-top" type="button" aria-label="Volver arriba">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l-7 7 1.4 1.4L11 8.8V20h2V8.8l4.6 4.6L19 12z"/></svg>
+    </button>
 
     <script src="js/javascript.js"></script>
 </body>

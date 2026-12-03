@@ -1483,3 +1483,506 @@ Ajusta estos porcentajes a la medida de tu imagen
     scroll-behavior: auto !important;
   }
 }
+
+/* =========================================================================
+   Elementos interactivos: carrusel, planta, mapa de cobertura y botones
+   (usa los mismos colores de la página: verde, azul y el rojo del mapa)
+   ========================================================================= */
+
+/* --- Indicadores del carrusel de la portada --- */
+.hero .services-container { padding-bottom: 72px; }
+.hero-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  gap: 4px;
+}
+.hero-dot {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: width .35s ease;
+}
+.hero-dot::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(#fff, #fff) left / 0% 100% no-repeat, rgba(255, 255, 255, .5);
+  transition: width .35s ease, background-color .3s ease;
+}
+.hero-dot:hover::before { background-color: rgba(255, 255, 255, .8); }
+.hero-dot[aria-current="true"] { width: 48px; }
+.hero-dot[aria-current="true"]::before {
+  width: 40px;
+  background-color: rgba(255, 255, 255, .35);
+  animation: dot-fill 5s linear forwards;
+}
+.hero-dot:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 999px; }
+@keyframes dot-fill { to { background-size: 100% 100%, auto; } }
+
+/* --- Planta interactiva --- */
+.container-plant { overflow-x: clip; } /* la parte agrandada no genera scroll horizontal */
+.generator-hint {
+  display: inline-block;
+  margin: 14px 0 6px;
+  padding: .35rem .9rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, .55);
+  color: #e2e8f0;
+  font-size: .85rem;
+}
+.part-hotspot {
+  position: absolute;
+  top: 84%;
+  z-index: 40;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--green-accent);
+  color: #fff;
+  font: 700 1rem 'Montserrat', sans-serif;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .4);
+  animation: hotspot-pulse 2s ease-out infinite;
+  transition: transform .2s ease, background .2s ease, opacity .3s ease;
+}
+.part-hotspot:hover,
+.part-wrapper.is-open .part-hotspot { transform: scale(1.12); background: var(--blue-accent); animation: none; }
+.part-hotspot:focus-visible { outline: 3px solid #00d2ff; outline-offset: 3px; }
+.radiator-wrapper .part-hotspot { left: 14%; }
+.engine-wrapper .part-hotspot { left: 46%; }
+.panel-wrapper .part-hotspot { left: 82%; }
+@keyframes hotspot-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(0, 168, 89, .7), 0 4px 14px rgba(0, 0, 0, .4); }
+  70% { box-shadow: 0 0 0 16px rgba(0, 168, 89, 0), 0 4px 14px rgba(0, 0, 0, .4); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 168, 89, 0), 0 4px 14px rgba(0, 0, 0, .4); }
+}
+/* Al hacer clic o tocar, la parte se queda resaltada y las demás se atenúan */
+.part-wrapper.is-open .crop-part {
+  transform: scale(1.15);
+  z-index: 10;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, .7));
+}
+.generator-container.has-open .part-wrapper:not(.is-open) .crop-part { filter: brightness(.55); }
+.generator-container.has-open .part-wrapper:not(.is-open) .part-hotspot { opacity: .6; }
+.part-wrapper.is-open .tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+.part-wrapper.is-open .tooltip-2 { transition-delay: .12s; }
+.generator-info { display: none; }
+
+@media (max-width: 700px) {
+  /* En pantallas angostas los globos tapan la planta: se muestran debajo */
+  .generator-container .tooltip { display: none; }
+  .part-hotspot { width: 34px; height: 34px; margin: -17px 0 0 -17px; font-size: .9rem; }
+  .generator-info.has-content {
+    display: grid;
+    gap: 10px;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 16px 16px 24px;
+    animation: info-in .35s ease both;
+  }
+  .generator-info-title {
+    color: #fff;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, .6);
+  }
+  .generator-info-item {
+    padding: 12px 14px;
+    border-left: 3px solid #00d2ff;
+    border-radius: 8px;
+    background: rgba(15, 23, 42, .92);
+    text-align: left;
+  }
+}
+@keyframes info-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* --- Mapa de cobertura: marcadores rojos enlazados con la lista --- */
+.map-pin {
+  position: absolute;
+  z-index: 2;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #d32f2f;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .35);
+  cursor: pointer;
+  transform: scale(0);
+  transition: transform .45s cubic-bezier(.34, 1.56, .64, 1), width .2s ease, height .2s ease, margin .2s ease, background .2s ease;
+}
+.map-pin::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid #d32f2f;
+  opacity: 0;
+}
+.coverage-section.active .map-pin {
+  transform: scale(1);
+  transition-delay: var(--d, 0ms), 0s, 0s, 0s, 0s;
+}
+.coverage-section.active .map-pin::before {
+  animation: pin-pulse 2.4s ease-out infinite;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes pin-pulse {
+  0% { transform: scale(.6); opacity: .8; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+.map-pin.is-active {
+  z-index: 5;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  background: #b71c1c;
+}
+.map-pin:focus-visible { outline: 3px solid #1b365d; outline-offset: 3px; }
+.map-pin-label {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translate(-50%, 6px);
+  padding: .35rem .7rem;
+  border-radius: 6px;
+  background: #1a1a1a;
+  color: #fff;
+  font: 600 .75rem 'Montserrat', sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.map-pin-label::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -5px;
+  border: 5px solid transparent;
+  border-top-color: #1a1a1a;
+}
+.map-pin.is-active .map-pin-label { opacity: 1; transform: translate(-50%, 0); }
+/* Etiquetas que no se salgan del mapa en los extremos */
+.map-pin[aria-label="Baja California"] .map-pin-label { bottom: auto; top: calc(100% + 10px); left: 0; transform: translate(0, -6px); }
+.map-pin[aria-label="Baja California"] .map-pin-label::after { top: auto; bottom: 100%; left: 10px; border-top-color: transparent; border-bottom-color: #1a1a1a; }
+.map-pin[aria-label="Baja California"].is-active .map-pin-label { transform: translate(0, 0); }
+.map-pin[aria-label="Yucatán"] .map-pin-label,
+.map-pin[aria-label="Campeche"] .map-pin-label { left: auto; right: -10px; transform: translate(0, 6px); }
+.map-pin[aria-label="Yucatán"] .map-pin-label::after,
+.map-pin[aria-label="Campeche"] .map-pin-label::after { left: auto; right: 14px; }
+.map-pin[aria-label="Yucatán"].is-active .map-pin-label,
+.map-pin[aria-label="Campeche"].is-active .map-pin-label { transform: translate(0, 0); }
+
+.coverage-section .state-item {
+  cursor: pointer;
+  transition: opacity .8s ease-out, transform .8s ease-out, background-color .2s ease, color .2s ease, box-shadow .2s ease;
+}
+.coverage-section .state-item:hover,
+.coverage-section .state-item.is-active {
+  background: #d32f2f;
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(211, 47, 47, .35);
+}
+.coverage-section .state-item:focus-visible { outline: 3px solid #1b365d; outline-offset: 2px; }
+@media (max-width: 600px) {
+  .map-pin { width: 12px; height: 12px; margin: -6px 0 0 -6px; border-width: 1.5px; }
+  .map-pin.is-active { width: 16px; height: 16px; margin: -8px 0 0 -8px; }
+}
+
+/* --- Botón para volver arriba (encima del de WhatsApp) --- */
+.back-to-top {
+  position: fixed;
+  right: max(24px, calc(env(safe-area-inset-right, 0px) + 6px));
+  bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  z-index: 1200;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--blue-dark);
+  box-shadow: 0 8px 20px rgba(27, 54, 93, .35);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity .3s ease, transform .3s ease, visibility .3s, background .2s ease;
+}
+.back-to-top.visible { opacity: 1; visibility: visible; transform: none; }
+.back-to-top:hover { background: var(--green-accent); }
+.back-to-top:focus-visible { outline: 3px solid #00d2ff; outline-offset: 2px; }
+.back-to-top svg { width: 22px; height: 22px; fill: #fff; }
+@media (max-width: 600px) {
+  .back-to-top { right: max(22px, env(safe-area-inset-right, 0px)); bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* --- Reducir movimiento: los marcadores aparecen sin animación --- */
+@media (prefers-reduced-motion: reduce) {
+  .map-pin { transform: scale(1); }
+}
+
+
+/* =========================================================================
+   Misión, Visión y Objetivo (mismo estilo que "¿Quiénes Somos?" y tarjetas)
+   ========================================================================= */
+.mvo-section {
+  background: var(--bg-light);
+  padding: 80px 20px;
+}
+.mvo-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+.mvo-section h2 {
+  font-size: 2.5rem;
+  color: #1a365d;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.mvo-section h2::after {
+  content: '';
+  display: block;
+  width: 70px;
+  height: 4px;
+  margin: 12px auto 0;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--green-accent), var(--blue-accent));
+}
+
+/* Sin JavaScript: los tres paneles uno debajo de otro */
+.mvo {
+  display: grid;
+  gap: 24px;
+  margin-top: 40px;
+  text-align: left;
+}
+.mvo .mvo-tabs { display: none; }
+.mvo .mvo-panels { display: grid; gap: 24px; }
+
+/* Con JavaScript: pestañas a la izquierda y panel a la derecha */
+.mvo.is-ready { grid-template-columns: 320px 1fr; align-items: stretch; }
+.mvo.is-ready .mvo-tabs { display: flex; flex-direction: column; gap: 14px; }
+.mvo.is-ready .mvo-panels { display: block; }
+.mvo-panel[hidden] { display: none; }
+
+.mvo-tab {
+  position: relative;
+  overflow: hidden;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  border: 0;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, .08);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform .3s ease, box-shadow .3s ease, background-color .3s ease;
+}
+.mvo-tab::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background: linear-gradient(180deg, var(--green-accent), var(--blue-accent));
+  transform: scaleY(0);
+  transition: transform .35s ease;
+}
+.mvo-tab:hover {
+  transform: translateX(6px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, .15);
+}
+.mvo-tab[aria-selected="true"] {
+  background: var(--blue-dark);
+  transform: translateX(6px);
+  box-shadow: 0 15px 30px rgba(27, 54, 93, .3);
+}
+.mvo-tab[aria-selected="true"]::before { transform: scaleY(1); }
+.mvo-tab:focus-visible { outline: 3px solid var(--green-accent); outline-offset: 3px; }
+
+.mvo-tab-icon,
+.mvo-panel-icon {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(0, 168, 89, .12);
+  transition: background-color .3s ease, transform .3s ease;
+}
+.mvo-tab-icon { width: 50px; height: 50px; }
+.mvo-tab-icon svg,
+.mvo-panel-icon svg { fill: var(--green-accent); transition: fill .3s ease; }
+.mvo-tab-icon svg { width: 26px; height: 26px; }
+.mvo-tab:hover .mvo-tab-icon { transform: scale(1.08); }
+.mvo-tab[aria-selected="true"] .mvo-tab-icon { background: var(--green-accent); }
+.mvo-tab[aria-selected="true"] .mvo-tab-icon svg { fill: #fff; }
+
+.mvo-tab-text { display: flex; flex-direction: column; gap: 2px; }
+.mvo-tab-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1a202c;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  transition: color .3s ease;
+}
+.mvo-tab-tag {
+  font-size: .85rem;
+  color: #4a5568;
+  transition: color .3s ease;
+}
+.mvo-tab[aria-selected="true"] .mvo-tab-title { color: #fff; }
+.mvo-tab[aria-selected="true"] .mvo-tab-tag { color: rgba(255, 255, 255, .75); }
+
+/* Panel de contenido (como las tarjetas de la página) */
+.mvo-panel {
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  padding: 40px 44px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, .08);
+}
+.mvo-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--green-accent), var(--blue-accent));
+}
+.mvo-panel:focus-visible { outline: 3px solid var(--green-accent); outline-offset: 3px; }
+.mvo.is-ready .mvo-panel:not([hidden]) { animation: mvo-in .5s ease both; }
+@keyframes mvo-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+.mvo-panel-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.mvo-panel-icon { width: 64px; height: 64px; }
+.mvo-panel-icon svg { width: 32px; height: 32px; }
+.mvo-panel h3 {
+  font-size: 1.8rem;
+  color: #1a365d;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.mvo-panel p {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: #4a5568;
+}
+
+/* Puntos clave en forma de etiquetas */
+.mvo-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+  list-style: none;
+}
+.mvo-points li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: .5rem 1rem;
+  border-radius: 999px;
+  background: rgba(0, 168, 89, .1);
+  color: var(--blue-dark);
+  font-size: .85rem;
+  font-weight: 600;
+  transition: background-color .25s ease, color .25s ease, transform .25s ease;
+}
+.mvo-points li::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--green-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center / 12px no-repeat;
+  transition: background-color .25s ease;
+}
+.mvo-points li:hover {
+  background: var(--blue-dark);
+  color: #fff;
+  transform: translateY(-2px);
+}
+.mvo.is-ready .mvo-panel:not([hidden]) .mvo-points li {
+  animation: mvo-in .45s ease both;
+  animation-delay: calc(200ms + var(--i, 0) * 80ms);
+}
+
+/* Responsivo: pestañas arriba en fila */
+@media (max-width: 900px) {
+  .mvo.is-ready { grid-template-columns: 1fr; }
+  .mvo.is-ready .mvo-tabs { flex-direction: row; gap: 10px; }
+  .mvo-tab {
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 8px;
+    text-align: center;
+  }
+  .mvo-tab:hover,
+  .mvo-tab[aria-selected="true"] { transform: translateY(-4px); }
+  .mvo-tab::before { top: auto; right: 0; width: auto; height: 4px; transform: scaleX(0); }
+  .mvo-tab[aria-selected="true"]::before { transform: scaleX(1); }
+  .mvo-tab-icon { width: 42px; height: 42px; }
+  .mvo-tab-icon svg { width: 22px; height: 22px; }
+  .mvo-tab-title { font-size: .95rem; }
+  .mvo-tab-tag { display: none; }
+  .mvo-panel { padding: 28px 22px; }
+}
+@media (max-width: 600px) {
+  .mvo-section { padding: 60px 16px; }
+  .mvo-section h2 { font-size: 1.8rem; }
+  .mvo-panel-head { gap: 12px; }
+  .mvo-panel-icon { width: 52px; height: 52px; }
+  .mvo-panel-icon svg { width: 26px; height: 26px; }
+  .mvo-panel h3 { font-size: 1.4rem; }
+  .mvo-panel p { font-size: 1rem; line-height: 1.7; }
+}
+
+/* Etiqueta del marcador de Quintana Roo dentro del mapa (está en el borde derecho) */
+.map-pin[aria-label="Quintana Roo"] .map-pin-label { left: auto; right: -10px; transform: translate(0, 6px); }
+.map-pin[aria-label="Quintana Roo"] .map-pin-label::after { left: auto; right: 14px; }
+.map-pin[aria-label="Quintana Roo"].is-active .map-pin-label { transform: translate(0, 0); }
