@@ -162,24 +162,34 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // --- Aparición escalonada de elementos al hacer scroll -------------------
+  // Se repite cada vez que el elemento vuelve a la pantalla: se oculta cuando
+  // sale por completo y se anima de nuevo al regresar.
   function initReveal() {
     const items = document.querySelectorAll(
       ".about-section h2, .about-section .subtitle, .card, .services-title, .service-item, .stat, .banner-cta, .footer-header, .contact-card, .mvo-section h2, .mvo"
     );
     if (!("IntersectionObserver" in window)) return;
+    const SHOW_AT = 0.15; // fracción visible para que aparezca
     const counters = new Map();
+    const timers = new WeakMap();
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
         const el = entry.target;
-        el.style.transitionDelay = `${(counters.get(el.parentElement) || 0) * 90}ms`;
-        counters.set(el.parentElement, (counters.get(el.parentElement) || 0) + 1);
-        el.classList.add("in");
-        setTimeout(() => { el.style.transitionDelay = ""; }, 1200);
-        observer.unobserve(el);
+        if (entry.intersectionRatio >= SHOW_AT && !el.classList.contains("in")) {
+          el.style.transitionDelay = `${(counters.get(el.parentElement) || 0) * 90}ms`;
+          counters.set(el.parentElement, (counters.get(el.parentElement) || 0) + 1);
+          el.classList.add("in");
+          clearTimeout(timers.get(el));
+          timers.set(el, setTimeout(() => { el.style.transitionDelay = ""; }, 1200));
+        } else if (!entry.isIntersecting && el.classList.contains("in")) {
+          // ya no se ve: se prepara para animarse otra vez
+          clearTimeout(timers.get(el));
+          el.style.transitionDelay = "";
+          el.classList.remove("in");
+        }
       });
       counters.clear();
-    }, { threshold: 0.15 });
+    }, { threshold: [0, SHOW_AT] });
     items.forEach((el) => { el.classList.add("reveal"); observer.observe(el); });
   }
 
@@ -189,12 +199,16 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!nums.length || !("IntersectionObserver" in window)) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+    const runs = new WeakMap(); // identifica la cuenta vigente de cada cifra
     const run = (el) => {
       const end = Number(el.dataset.count);
       const start = Number(el.dataset.from || 0);
       const suffix = el.dataset.suffix || "";
       const t0 = performance.now();
+      const id = {};
+      runs.set(el, id);
       const tick = (now) => {
+        if (runs.get(el) !== id) return; // empezó otra cuenta: esta se detiene
         const p = Math.min((now - t0) / 1600, 1);
         const eased = 1 - Math.pow(1 - p, 3);
         el.textContent = Math.round(start + (end - start) * eased) + suffix;
@@ -202,9 +216,20 @@ document.addEventListener("DOMContentLoaded", () => {
       };
       requestAnimationFrame(tick);
     };
+    // Cuenta de nuevo cada vez que la cifra vuelve a la pantalla
+    const done = new WeakSet();
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) { run(e.target); observer.unobserve(e.target); } });
-    }, { threshold: 0.6 });
+      entries.forEach((e) => {
+        if (e.intersectionRatio >= 0.6 && !done.has(e.target)) {
+          done.add(e.target);
+          run(e.target);
+        } else if (!e.isIntersecting && done.has(e.target)) {
+          done.delete(e.target);
+          runs.delete(e.target);
+          e.target.textContent = (e.target.dataset.from || 0) + (e.target.dataset.suffix || "");
+        }
+      });
+    }, { threshold: [0, 0.6] });
     nums.forEach((el) => observer.observe(el));
   }
 
