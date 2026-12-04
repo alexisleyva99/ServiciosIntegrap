@@ -2173,3 +2173,309 @@ Ajusta estos porcentajes a la medida de tu imagen
   .projects-filter { padding: .55rem .95rem; font-size: .78rem; }
   .project-card { padding: 24px 20px 20px; }
 }
+
+/* =========================================================================
+   Aviso de Privacidad (mismo estilo que Misión/Visión y Proyectos)
+   ========================================================================= */
+.footer-copyright a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color .25s ease, border-color .25s ease;
+}
+.footer-copyright a:hover,
+.footer-copyright a:focus-visible,
+.footer-copyright a[aria-current="page"] {
+  color: var(--green-accent);
+  border-bottom-color: var(--green-accent);
+}
+
+/* Encabezado propio del aviso: azul de la página, logo, título y puntos clave */
+.privacy-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 28px 3vw 96px;
+  background: linear-gradient(160deg, rgb(17, 26, 46) 0%, var(--blue-dark) 100%);
+  color: #fff;
+  text-align: center;
+}
+.privacy-hero-inner {
+  position: relative;
+  z-index: 1;
+}
+.privacy-hero-home {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: .5rem 1rem;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .08);
+  color: #fff;
+  font-size: .8rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  transition: background-color .25s ease, border-color .25s ease, transform .25s ease;
+}
+.privacy-hero-home svg { width: 16px; height: 16px; fill: currentColor; }
+.privacy-hero-home:hover,
+.privacy-hero-home:focus-visible {
+  background: var(--green-accent);
+  border-color: var(--green-accent);
+  transform: translateX(-3px);
+}
+.privacy-hero-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 5px rgba(0, 168, 89, .35), 0 12px 26px rgba(0, 0, 0, .3);
+  transition: transform .3s ease;
+}
+.privacy-hero-logo:hover { transform: scale(1.06) rotate(-8deg); }
+.privacy-hero-logo img { width: 66px; height: 66px; object-fit: contain; }
+.privacy-hero-brand {
+  margin: 14px 0 4px;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: rgba(255, 255, 255, .7);
+}
+
+.privacy-section {
+  background: var(--bg-light);
+  padding: 8px 3vw 50px;
+}
+.privacy-inner {
+  width: 100%;
+  margin: 0 auto;
+}
+.privacy-title {
+  font-size: 2.2rem;
+  color: #fff;
+  margin-bottom: 10px;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.privacy-title::after {
+  content: '';
+  display: block;
+  width: 70px;
+  height: 4px;
+  margin: 10px auto 0;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--green-accent), var(--blue-accent));
+}
+.privacy-subtitle {
+  max-width: 760px;
+  margin: 0 auto 4px;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, .78);
+  text-align: center;
+}
+.privacy-updated {
+  margin-bottom: 22px;
+  font-size: .78rem;
+  font-weight: 700;
+  color: #2fd07f;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+
+/* Puntos clave del aviso */
+.privacy-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  list-style: none;
+}
+.privacy-highlights li {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: .6rem 1.1rem;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .07);
+  font-size: .85rem;
+  font-weight: 600;
+  transition: background-color .25s ease, transform .25s ease;
+}
+.privacy-highlights li:hover { background: rgba(0, 168, 89, .25); transform: translateY(-3px); }
+.privacy-highlights svg { flex: none; width: 20px; height: 20px; fill: var(--green-accent); }
+
+/* Ondas hacia el contenido */
+.privacy-hero-waves {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+}
+.privacy-hero-waves svg {
+  display: block;
+  width: calc(150% + 1.3px);
+  height: 60px;
+}
+
+/* Una sola tarjeta a todo lo ancho, con los apartados de arriba hacia abajo */
+.privacy-doc {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 20px;
+  padding: 26px 32px 10px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, .08);
+}
+.privacy-doc::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--green-accent), var(--blue-accent));
+}
+
+/* Cada apartado, separado por una línea con los colores de la página */
+.privacy-item {
+  position: relative;
+  break-inside: avoid;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+}
+.privacy-item::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--green-accent), var(--blue-accent));
+  opacity: .35;
+}
+.privacy-item:last-child::after { display: none; }
+.privacy-item h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: .95rem;
+  line-height: 1.3;
+  color: #1a365d;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+.privacy-num {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(0, 168, 89, .12);
+  color: var(--green-accent);
+  font-size: .85rem;
+}
+.privacy-item h3 {
+  margin: 6px 0 4px;
+  font-size: .85rem;
+  color: var(--blue-dark);
+}
+.privacy-item p {
+  margin-bottom: 6px;
+  font-size: .87rem;
+  line-height: 1.55;
+  color: #4a5568;
+}
+.privacy-item a {
+  color: var(--blue-accent);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.privacy-item a:hover { color: var(--green-accent); }
+.privacy-list {
+  margin: 0 0 6px;
+  list-style: none;
+}
+.privacy-list li {
+  position: relative;
+  padding-left: 22px;
+  margin-bottom: 3px;
+  font-size: .87rem;
+  line-height: 1.5;
+  color: #4a5568;
+}
+.privacy-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--green-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center / 10px no-repeat;
+}
+/* Datos por completar del borrador */
+.privacy-fill {
+  padding: 0 4px;
+  border-radius: 4px;
+  background: #fff3c4;
+  color: #1a202c;
+  font-weight: 600;
+}
+
+.privacy-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: .7rem 1.4rem;
+  border-radius: 999px;
+  background: var(--blue-dark);
+  color: #fff;
+  font-weight: 700;
+  font-size: .85rem;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  box-shadow: 0 10px 22px rgba(27, 54, 93, .3);
+  transition: transform .25s ease, background-color .25s ease;
+}
+.privacy-back svg { width: 18px; height: 18px; fill: currentColor; }
+.privacy-back:hover { background: var(--green-accent); transform: translateY(-3px); }
+
+@media (max-width: 600px) {
+  .privacy-hero { padding: 16px 14px 76px; }
+  .privacy-hero-home { padding: .4rem .8rem; font-size: .72rem; }
+  .privacy-hero-logo { width: 68px; height: 68px; margin-top: 34px; }
+  .privacy-hero-logo img { width: 54px; height: 54px; }
+  .privacy-hero-brand { margin-top: 10px; font-size: .72rem; letter-spacing: 2px; }
+  .privacy-highlights { flex-direction: column; align-items: stretch; gap: 8px; }
+  .privacy-highlights li { justify-content: flex-start; font-size: .8rem; }
+  .privacy-hero-waves svg { height: 44px; }
+  .privacy-section { padding: 8px 12px 40px; }
+  .privacy-title { font-size: 1.6rem; }
+  .privacy-subtitle { font-size: .88rem; }
+  .privacy-updated { margin-bottom: 14px; }
+  .privacy-doc { padding: 20px 16px 6px; }
+  .privacy-item { padding-bottom: 10px; margin-bottom: 12px; }
+  .privacy-item h2 { font-size: .88rem; }
+  .privacy-num { width: 26px; height: 26px; font-size: .8rem; }
+  .privacy-item p,
+  .privacy-list li { font-size: .84rem; line-height: 1.5; }
+}
